@@ -47,12 +47,12 @@ def _detect_terminal_theme() -> str:
 
 # Column definitions: (key, label)
 COLUMNS: list[tuple[str, str]] = [
+    ("directory", "Directory"),
     ("timestamp", "Date"),
     ("command", "Command"),
     ("task_name", "Task"),
     ("num_commits", "Commits"),
     ("review_state", "State"),
-    ("directory", "Directory"),
     ("branch", "Branch"),
 ]
 
