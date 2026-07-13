@@ -1006,6 +1006,11 @@ def cmd_task(
     help="Merge request ID to review (e.g., 1234)",
 )
 @click.option(
+    "--remote",
+    default="origin",
+    help="Git remote to use for merge request fetching (default: origin)",
+)
+@click.option(
     "-b",
     "--branch",
     "target_branch",
@@ -1036,6 +1041,7 @@ def cmd_review(
     ctx: click.Context,
     ref: str,
     mr: int | None,
+    remote: str,
     target_branch: str | None,
     isolation: str,
     keep: bool,
@@ -1062,7 +1068,7 @@ def cmd_review(
             return 1
 
         # Get the merge request fetch prefix
-        mr_prefix = get_mr_fetch_prefix(repo_dir)
+        mr_prefix = get_mr_fetch_prefix(repo_dir, remote=remote)
         if mr_prefix is None:
             click.secho(
                 "This repo is not configured to fetch merge requests. Run the following command:",
@@ -1070,12 +1076,12 @@ def cmd_review(
                 fg="red",
             )
             click.secho(
-                '  GitLab: git config --add remote.origin.fetch "+refs/merge-requests/*/head:refs/remotes/origin/mr/*"',
+                f'  GitLab: git config --add remote.{remote}.fetch "+refs/merge-requests/*/head:refs/remotes/{remote}/mr/*"',
                 err=True,
                 fg="yellow",
             )
             click.secho(
-                '  GitHub: git config --add remote.origin.fetch "+refs/pull/*/head:refs/remotes/origin/mr/*"',
+                f'  GitHub: git config --add remote.{remote}.fetch "+refs/pull/*/head:refs/remotes/{remote}/mr/*"',
                 err=True,
                 fg="yellow",
             )
